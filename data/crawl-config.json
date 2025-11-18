@@ -1,0 +1,11 @@
+{
+  "seedUrls": [
+    "https://en.wikipedia.org/wiki/Neil_Armstrong",
+    "https://en.wikipedia.org/wiki/Genesis_creation_narrative",
+    "https://en.wikipedia.org/wiki/Satoshi_Nakamoto",
+    "https://en.wikipedia.org/wiki/Internet"
+  ],
+  "maxConcurrency": 5,
+  "maxPages": 3,
+  "politenessDelay": 1000
+}
