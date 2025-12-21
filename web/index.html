@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Channel-0 | Hidden Messaging</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-content">
+        <h1 class="logo">
+          <span class="logo-icon">⚡</span>
+          Channel-0
+        </h1>
+        <div class="header-stats">
+          <div class="stat">
+            <span class="stat-label">Indexed Pages</span>
+            <span class="stat-value" id="indexedPages">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Total Tokens</span>
+            <span class="stat-value" id="totalTokens">0</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Navigation Tabs -->
+      <nav class="tabs">
+        <button class="tab active" data-tab="compose">
+          <span class="tab-icon">✍️</span>
+          Compose
+        </button>
+        <button class="tab" data-tab="inbox">
+          <span class="tab-icon">📥</span>
+          Inbox
+          <span class="badge" id="inboxCount">0</span>
+        </button>
+        <button class="tab" data-tab="sent">
+          <span class="tab-icon">📤</span>
+          Sent
+          <span class="badge" id="sentCount">0</span>
+        </button>
+      </nav>
+
+      <!-- Compose View -->
+      <section class="view active" id="composeView">
+        <div class="compose-container">
+          <h2 class="view-title">Compose Hidden Message</h2>
+          <p class="view-description">
+            Your message will be encoded by mapping it to text segments found in indexed web pages.
+          </p>
+
+          <div class="compose-form">
+            <div class="form-group">
+              <label for="messageInput">Message</label>
+              <textarea 
+                id="messageInput" 
+                placeholder="Type your message here..."
+                rows="8"
+              ></textarea>
+              <div class="input-footer">
+                <span class="char-count" id="charCount">0 characters</span>
+                <span class="encoding-status" id="encodingStatus"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="recipientName">Recipient (optional)</label>
+              <input 
+                type="text" 
+                id="recipientName" 
+                placeholder="Enter recipient name"
+              />
+            </div>
+
+            <button class="btn btn-primary" id="encodeBtn">
+              <span class="btn-icon">🔒</span>
+              Encode Message
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Inbox View -->
+      <section class="view" id="inboxView">
+        <div class="messages-container">
+          <div class="view-header">
+            <h2 class="view-title">Inbox</h2>
+            <button class="btn btn-secondary" id="importSeedBtn">
+              <span class="btn-icon">📁</span>
+              Import Seed File
+            </button>
+          </div>
+          <div class="messages-list" id="inboxList">
+            <div class="empty-state">
+              <span class="empty-icon">📭</span>
+              <p>No messages yet</p>
+              <p class="empty-hint">Import a seed file to read a hidden message</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sent View -->
+      <section class="view" id="sentView">
+        <div class="messages-container">
+          <h2 class="view-title">Sent Messages</h2>
+          <div class="messages-list" id="sentList">
+            <div class="empty-state">
+              <span class="empty-icon">📤</span>
+              <p>No sent messages</p>
+              <p class="empty-hint">Compose and encode a message to get started</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal for viewing decoded messages -->
+  <div class="modal" id="messageModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle">Message</h3>
+        <button class="modal-close" id="modalClose">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="message-meta">
+          <div class="meta-item">
+            <span class="meta-label">From:</span>
+            <span class="meta-value" id="modalSender">Unknown</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Date:</span>
+            <span class="meta-value" id="modalDate">-</span>
+          </div>
+        </div>
+        <div class="message-content" id="modalContent">
+          Loading...
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="modalExport">
+          <span class="btn-icon">💾</span>
+          Export Seed File
+        </button>
+        <button class="btn btn-secondary" id="modalCopy">
+          <span class="btn-icon">📋</span>
+          Copy to Clipboard
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden file input for importing -->
+  <input type="file" id="fileInput" accept=".gseed.json,.json" style="display: none;">
+
+  <script src="app.js"></script>
+</body>
+</html>

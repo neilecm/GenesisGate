@@ -1,0 +1,179 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Message to cicada3301",
+    "author": "cicada3301",
+    "language": "en",
+    "created_at": "2025-12-21T15:50:23.494Z"
+  },
+  "segments": [
+    {
+      "id": "seg_0001",
+      "url": "https://en.wikipedia.org/wiki/Satoshi_Nakamoto",
+      "start_token": 2766,
+      "length": 1,
+      "hash": "4d040d3f6466018c568aadf69a666d4257e5bb350a8e06f7198aedb6b12386fe"
+    },
+    {
+      "id": "seg_0002",
+      "url": "https://en.wikipedia.org/wiki/Neil_Armstrong",
+      "start_token": 9894,
+      "length": 1,
+      "hash": "ab530a13e45914982b79f9b7e3fba994cfd1f3fb22f71cea1afbf02b460c6d1d"
+    },
+    {
+      "id": "seg_0003",
+      "url": "https://en.wikipedia.org/wiki/Neil_Armstrong",
+      "start_token": 7429,
+      "length": 1,
+      "hash": "9f584196e7fe6de85d3898bc0b11c78b1d0a1d49530ee5eaf7c26c3939cf043d"
+    },
+    {
+      "id": "seg_0004",
+      "url": "https://en.wikipedia.org/wiki/Neil_Armstrong",
+      "start_token": 2099,
+      "length": 1,
+      "hash": "46599c5bb5c33101f80cea8438e2228085513dbbb19b2f5ce97bd68494d3344d"
+    },
+    {
+      "id": "seg_0005",
+      "url": "https://en.wikipedia.org/wiki/Neil_Armstrong",
+      "start_token": 5,
+      "length": 1,
+      "hash": "b9776d7ddf459c9ad5b0e1d6ac61e27befb5e99fd62446677600d7cacef544d0"
+    },
+    {
+      "id": "seg_0006",
+      "url": "https://en.wikipedia.org/wiki/Satoshi_Nakamoto",
+      "start_token": 262,
+      "length": 1,
+      "hash": "4b5e57f6eb2f42b9039b3d1e13929295f231749c510cbe341cd68036d9af97e2"
+    },
+    {
+      "id": "seg_0007",
+      "url": "https://en.wikipedia.org/wiki/Neil_Armstrong",
+      "start_token": 136,
+      "length": 1,
+      "hash": "6201111b83a0cb5b0922cb37cc442b9a40e24e3b1ce100a4bb204f4c63fd2ac0"
+    },
+    {
+      "id": "seg_0008",
+      "url": "https://en.wikipedia.org/wiki/Internet",
+      "start_token": 8800,
+      "length": 1,
+      "hash": "4a1acb3fdfd1fcf8f3ee197a13a0d023d72a20eb74c52d1e395041f83c939992"
+    },
+    {
+      "id": "seg_0009",
+      "url": "https://en.wikipedia.org/wiki/Neil_Armstrong",
+      "start_token": 11159,
+      "length": 1,
+      "hash": "bfa062de040f55a15ce910800757061ec3d2fc31d6b7c72d9fa02b75a9ad1133"
+    },
+    {
+      "id": "seg_0010",
+      "url": "https://en.wikipedia.org/wiki/Neil_Armstrong",
+      "start_token": 587,
+      "length": 1,
+      "hash": "6b847a0ed0b2c484c73f2749e29b4db576dd6b06cf7110180dd43b8871dc14b3"
+    },
+    {
+      "id": "seg_0011",
+      "url": "https://en.wikipedia.org/wiki/Neil_Armstrong",
+      "start_token": 1605,
+      "length": 1,
+      "hash": "f905b19542ed08c9a9c26543cca32e5711d207dcffb81b4cdb44ce0b989431c9"
+    },
+    {
+      "id": "seg_0012",
+      "url": "https://en.wikipedia.org/wiki/Neil_Armstrong",
+      "start_token": 427,
+      "length": 1,
+      "hash": "c9022680f888674e2b2274758755bfa07dea729b68d71cde5c521ed70ef261bf"
+    },
+    {
+      "id": "seg_0013",
+      "url": "https://en.wikipedia.org/wiki/Neil_Armstrong",
+      "start_token": 184,
+      "length": 1,
+      "hash": "0695b563acde461fc2f8d9aebccf35c7596ac458b8d8e067c602fb7b4e5f1578"
+    },
+    {
+      "id": "seg_0014",
+      "url": "https://en.wikipedia.org/wiki/Neil_Armstrong",
+      "start_token": 5,
+      "length": 1,
+      "hash": "b9776d7ddf459c9ad5b0e1d6ac61e27befb5e99fd62446677600d7cacef544d0"
+    },
+    {
+      "id": "seg_0015",
+      "url": "https://en.wikipedia.org/wiki/Satoshi_Nakamoto",
+      "start_token": 2792,
+      "length": 1,
+      "hash": "a0561fd649cdb6baa784055f051bad796ea0afef17fca38219549deeba4e8c1a"
+    },
+    {
+      "id": "seg_0016",
+      "url": "https://en.wikipedia.org/wiki/Neil_Armstrong",
+      "start_token": 1,
+      "length": 1,
+      "hash": "663ea1bfffe5038f3f0cf667f14c4257eff52d77ce7f2a218f72e9286616ea39"
+    },
+    {
+      "id": "seg_0017",
+      "url": "https://en.wikipedia.org/wiki/Neil_Armstrong",
+      "start_token": 5,
+      "length": 1,
+      "hash": "b9776d7ddf459c9ad5b0e1d6ac61e27befb5e99fd62446677600d7cacef544d0"
+    },
+    {
+      "id": "seg_0018",
+      "url": "https://en.wikipedia.org/wiki/Genesis_creation_narrative",
+      "start_token": 4988,
+      "length": 1,
+      "hash": "19b25856e1c150ca834cffc8b59b23adbd0ec0389e58eb22b3b64768098d002b"
+    },
+    {
+      "id": "seg_0019",
+      "url": "https://en.wikipedia.org/wiki/Neil_Armstrong",
+      "start_token": 2022,
+      "length": 1,
+      "hash": "bc16f5825a9dafc8c245dc7cd93f4e671a9885035a73e6ef29c04f2d3863bfab"
+    },
+    {
+      "id": "seg_0020",
+      "url": "https://en.wikipedia.org/wiki/Neil_Armstrong",
+      "start_token": 2099,
+      "length": 1,
+      "hash": "46599c5bb5c33101f80cea8438e2228085513dbbb19b2f5ce97bd68494d3344d"
+    },
+    {
+      "id": "seg_0021",
+      "url": "https://en.wikipedia.org/wiki/Neil_Armstrong",
+      "start_token": 7016,
+      "length": 1,
+      "hash": "b0ad6bc1931197750fa85336ba8eb6ced10ca7b57eff09ecacf9f915a3b11365"
+    },
+    {
+      "id": "seg_0022",
+      "url": "https://en.wikipedia.org/wiki/Neil_Armstrong",
+      "start_token": 1,
+      "length": 1,
+      "hash": "663ea1bfffe5038f3f0cf667f14c4257eff52d77ce7f2a218f72e9286616ea39"
+    },
+    {
+      "id": "seg_0023",
+      "url": "https://en.wikipedia.org/wiki/Neil_Armstrong",
+      "start_token": 344,
+      "length": 1,
+      "hash": "1eb79602411ef02cf6fe117897015fff89f80face4eccd50425c45149b148408"
+    },
+    {
+      "id": "seg_0024",
+      "url": "https://en.wikipedia.org/wiki/Neil_Armstrong",
+      "start_token": 9894,
+      "length": 1,
+      "hash": "ab530a13e45914982b79f9b7e3fba994cfd1f3fb22f71cea1afbf02b460c6d1d"
+    }
+  ]
+}

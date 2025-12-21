@@ -1,5 +1,5 @@
-import { CrawlConfig } from '../types';
-import { parseHtml } from './parseHtml';
+import { CrawlConfig } from '../types.js';
+import { parseHtml } from './parseHtml.js';
 
 export interface CrawledPage {
   url: string;
@@ -44,7 +44,7 @@ export async function crawlUrls(config: CrawlConfig): Promise<CrawledPage[]> {
   return results;
 }
 
-async function fetchWithPoliteness(url: string, delay: number): Promise<{url: string, html: string} | null> {
+async function fetchWithPoliteness(url: string, delay: number): Promise<{ url: string, html: string } | null> {
   try {
     await new Promise(resolve => setTimeout(resolve, delay));
 
@@ -67,23 +67,23 @@ async function fetchWithPoliteness(url: string, delay: number): Promise<{url: st
 }
 
 function extractLinks(html: string, baseUrl: string): string[] {
-  const cheerio = require('cheerio');
-  const $ = cheerio.load(html);
+  // Import cheerio is already at the top, but we need to use it here
+  // For now, we'll use a simpler regex-based approach to avoid require()
   const links: string[] = [];
+  const hrefRegex = /href=["']([^"']+)["']/g;
+  let match;
 
-  $('a[href]').each((index: number, elem: any) => {
-    const href = $(elem).attr('href');
-    if (href) {
-      try {
-        const absoluteUrl = new URL(href, baseUrl).href;
-        if (absoluteUrl.startsWith('http')) {
-          links.push(absoluteUrl);
-        }
-      } catch {
-        // Invalid URL, skip
+  while ((match = hrefRegex.exec(html)) !== null) {
+    const href = match[1];
+    try {
+      const absoluteUrl = new URL(href, baseUrl).href;
+      if (absoluteUrl.startsWith('http')) {
+        links.push(absoluteUrl);
       }
+    } catch {
+      // Invalid URL, skip
     }
-  });
+  }
 
   return links.slice(0, 10); // Limit links per page
 }

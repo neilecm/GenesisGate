@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import { DATABASE_PATH } from './config';
+import { DATABASE_PATH } from './config.js';
 
 interface PageIndex {
   id: number;
@@ -79,17 +79,22 @@ export function insertTokens(pageId: number, tokens: string[]): void {
   saveIndex();
 }
 
-export function findSegmentInIndex(tokens: string[]): {url: string, start: number} | null {
+export function findSegmentInIndex(tokens: string[]): { url: string, start: number } | null {
   const rarestToken = findRarestToken(tokens);
   if (!rarestToken) return null;
 
+  const rarestTokenIndex = tokens.indexOf(rarestToken);
   const occurrences = indexData.tokens.filter(t => t.token === rarestToken);
 
   for (const occ of occurrences) {
-    if (checkSegmentMatches(occ.page_id, occ.position, tokens)) {
+    // Calculate where the sequence should start
+    const sequenceStart = occ.position - rarestTokenIndex;
+    if (sequenceStart < 0) continue; // Can't match if it would start before position 0
+
+    if (checkSegmentMatches(occ.page_id, sequenceStart, tokens)) {
       const page = indexData.pages.find(p => p.id === occ.page_id);
       if (page) {
-        return { url: page.url, start: occ.position };
+        return { url: page.url, start: sequenceStart };
       }
     }
   }
@@ -117,7 +122,14 @@ function checkSegmentMatches(pageId: number, startPos: number, expectedTokens: s
     .filter(t => t.page_id === pageId && t.position >= startPos && t.position < startPos + tokenCount)
     .sort((a, b) => a.position - b.position)
     .map(t => t.token);
-  return tokens.length === tokenCount && tokens.every((t, i) => t === expectedTokens[i]);
+
+  const matches = tokens.length === tokenCount && tokens.every((t, i) => t === expectedTokens[i]);
+  if (!matches) {
+    console.log(`[DEBUG MATCH] Page ${pageId}, pos ${startPos}: expected ${tokenCount} tokens, found ${tokens.length}`);
+    console.log(`[DEBUG MATCH] Expected: ${expectedTokens.slice(0, 5).join(' ')}...`);
+    console.log(`[DEBUG MATCH] Found: ${tokens.slice(0, 5).join(' ')}...`);
+  }
+  return matches;
 }
 
 export function getTokenArray(pageId: number): string[] {

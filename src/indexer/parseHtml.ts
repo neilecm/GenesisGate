@@ -1,5 +1,9 @@
 import * as cheerio from 'cheerio';
-import { TOKEN_SPLIT_REGEX, NORMALIZE_REGEX } from '../config';
+import crypto from 'crypto';
+import natural from 'natural';
+import { TOKEN_SPLIT_REGEX, NORMALIZE_REGEX } from '../config.js';
+
+const stemmer = natural.PorterStemmer;
 
 export interface ParsedPage {
   tokens: string[];
@@ -18,19 +22,19 @@ export function parseHtml(html: string, url: string): ParsedPage {
   // Normalize whitespace
   textContent = textContent.replace(NORMALIZE_REGEX, ' ').trim();
 
-  // Tokenize
+  // Tokenize and stem each token
   const tokens = textContent
     .split(TOKEN_SPLIT_REGEX)
     .filter(token => token.length > 0)
-    .map(token => token.toLowerCase()); // Normalize to lowercase for matching
+    .map(token => token.toLowerCase()) // Normalize to lowercase
+    .map(token => stemmer.stem(token)); // Stem each token
 
   // Compute content hash
-  const contentHash = computeSHA256(textContent);
+  const contentHash = computeContentHash(tokens);
 
   return { tokens, contentHash };
 }
 
-function computeSHA256(input: string): string {
-  const crypto = require('crypto');
-  return crypto.createHash('sha256').update(input).digest('hex');
+function computeContentHash(tokens: string[]): string {
+  return crypto.createHash('sha256').update(tokens.join(' ')).digest('hex');
 }

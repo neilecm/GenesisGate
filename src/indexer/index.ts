@@ -1,6 +1,6 @@
-import { crawlUrls } from './crawl';
-import { buildIndex } from './buildIndex';
-import { DEFAULT_CRAWL_CONFIG } from '../config';
+import { crawlUrls } from './crawl.js';
+import { buildIndex } from './buildIndex.js';
+import { DEFAULT_CRAWL_CONFIG } from '../config.js';
 import fs from 'fs';
 import path from 'path';
 

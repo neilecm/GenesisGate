@@ -1,9 +1,10 @@
 import fs from 'fs';
 import path from 'path';
-import { SeedFile, PageIndex, TokenEntry } from '../types';
-import { getTokenArray } from '../db';
-import { DATABASE_PATH } from '../config';
-import { parseHtml } from '../indexer/parseHtml';
+import crypto from 'crypto';
+import { SeedFile, PageIndex, TokenEntry } from '../types.js';
+import { getTokenArray, setupDatabase } from '../db.js';
+import { DATABASE_PATH } from '../config.js';
+import { parseHtml } from '../indexer/parseHtml.js';
 
 interface IndexData {
   pages: PageIndex[];
@@ -11,6 +12,7 @@ interface IndexData {
 }
 
 export async function renderSeed(seedPath: string): Promise<string> {
+  setupDatabase(); // Load the index
   const seedContent = fs.readFileSync(seedPath, 'utf-8');
   const seed: SeedFile = JSON.parse(seedContent);
 
@@ -79,7 +81,6 @@ function getTokenArrayFromDB(url: string): string[] | null {
   return null;
 }
 
-function computeSHA256(input: string): string {
-  const crypto = require('crypto');
-  return crypto.createHash('sha256').update(input).digest('hex');
+function computeSHA256(text: string): string {
+  return crypto.createHash('sha256').update(text).digest('hex');
 }

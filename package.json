@@ -2,6 +2,7 @@
   "name": "channel0",
   "version": "1.0.0",
   "description": "Channel-0: Hidden communication layer over the web using seed files",
+  "type": "module",
   "main": "dist/cli/index.js",
   "bin": {
     "channel0": "dist/cli/index.js"
@@ -10,11 +11,18 @@
     "build": "tsc",
     "start": "node dist/cli/index.js",
     "dev": "ts-node src/cli/index.ts",
+    "server": "node dist/server/index.js",
+    "dev:server": "ts-node --esm src/server/index.ts",
     "test": "jest",
     "lint": "eslint src/**/*.ts",
     "format": "prettier --write src/**/*.ts"
   },
-  "keywords": ["typescript", "nodejs", "communication", "web-scraping"],
+  "keywords": [
+    "typescript",
+    "nodejs",
+    "communication",
+    "web-scraping"
+  ],
   "author": "Channel-0 Team",
   "license": "MIT",
   "engines": {
@@ -23,7 +31,10 @@
   "devDependencies": {
     "@types/better-sqlite3": "^7.6.10",
     "@types/cheerio": "^0.22.35",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
     "@types/jest": "^29.5.12",
+    "@types/natural": "^6.0.1",
     "@types/node": "^20.11.17",
     "@typescript-eslint/eslint-plugin": "^6.21.0",
     "@typescript-eslint/parser": "^6.21.0",
@@ -37,6 +48,9 @@
   "dependencies": {
     "better-sqlite3": "^9.4.3",
     "cheerio": "^1.0.0-rc.12",
-    "commander": "^11.1.0"
+    "commander": "^11.1.0",
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "natural": "^8.1.0"
   }
 }

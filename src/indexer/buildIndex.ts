@@ -1,5 +1,5 @@
-import { CrawledPage } from './crawl';
-import { setupDatabase, insertPage, insertTokens } from '../db';
+import { CrawledPage } from './crawl.js';
+import { setupDatabase, insertPage, insertTokens } from '../db.js';
 
 export async function buildIndex(pages: CrawledPage[]): Promise<void> {
   try {
