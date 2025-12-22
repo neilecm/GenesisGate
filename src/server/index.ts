@@ -6,6 +6,12 @@ import { fileURLToPath } from 'url';
 import { encodeText } from '../encoder/encodeText.js';
 import { renderSeed } from '../renderer/renderSeed.js';
 import { setupDatabase } from '../db.js';
+import { initializeDatabase } from '../db/sqlite.js';
+import { hashPassword, comparePassword, validatePassword } from '../auth/password.js';
+import { generateToken } from '../auth/jwt.js';
+import { authMiddleware } from '../auth/middleware.js';
+import { createUser, getUserByEmail, emailExists, usernameExists, updateLastLogin } from '../db/users.js';
+import { createMessage, getSentMessages, getReceivedMessages } from '../db/messages.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -23,6 +29,124 @@ app.use(express.static(webDir));
 
 // Initialize database
 setupDatabase();
+initializeDatabase();
+
+// ============================================
+// Authentication Endpoints
+// ============================================
+
+// Register new user
+app.post('/api/auth/register', async (req, res) => {
+    try {
+        const { username, email, password } = req.body;
+
+        // Validate input
+        if (!username || !email || !password) {
+            return res.status(400).json({ error: 'Username, email, and password are required' });
+        }
+
+        // Validate password strength
+        const passwordValidation = validatePassword(password);
+        if (!passwordValidation.valid) {
+            return res.status(400).json({ error: passwordValidation.message });
+        }
+
+        // Check if email already exists
+        if (emailExists(email)) {
+            return res.status(400).json({ error: 'Email already registered' });
+        }
+
+        // Check if username already exists
+        if (usernameExists(username)) {
+            return res.status(400).json({ error: 'Username already taken' });
+        }
+
+        // Hash password
+        const password_hash = await hashPassword(password);
+
+        // Create user
+        const user = createUser({ username, email, password_hash });
+
+        // Generate token
+        const token = generateToken({
+            userId: user.id,
+            username: user.username,
+            email: user.email
+        });
+
+        res.json({
+            token,
+            user: {
+                id: user.id,
+                username: user.username,
+                email: user.email
+            }
+        });
+    } catch (error) {
+        console.error('Registration error:', error);
+        res.status(500).json({ error: 'Registration failed' });
+    }
+});
+
+// Login
+app.post('/api/auth/login', async (req, res) => {
+    try {
+        const { email, password } = req.body;
+
+        // Validate input
+        if (!email || !password) {
+            return res.status(400).json({ error: 'Email and password are required' });
+        }
+
+        // Get user by email
+        const user = getUserByEmail(email);
+        if (!user) {
+            return res.status(401).json({ error: 'Invalid email or password' });
+        }
+
+        // Compare password
+        const isValid = await comparePassword(password, user.password_hash);
+        if (!isValid) {
+            return res.status(401).json({ error: 'Invalid email or password' });
+        }
+
+        // Update last login
+        updateLastLogin(user.id);
+
+        // Generate token
+        const token = generateToken({
+            userId: user.id,
+            username: user.username,
+            email: user.email
+        });
+
+        res.json({
+            token,
+            user: {
+                id: user.id,
+                username: user.username,
+                email: user.email
+            }
+        });
+    } catch (error) {
+        console.error('Login error:', error);
+        res.status(500).json({ error: 'Login failed' });
+    }
+});
+
+// Get current user
+app.get('/api/auth/me', authMiddleware, (req, res) => {
+    res.json({ user: req.user });
+});
+
+// Logout (client-side only, just returns success)
+app.post('/api/auth/logout', (req, res) => {
+    res.json({ success: true });
+});
+
+// ============================================
+// Existing Endpoints
+// ============================================
 
 // Get stats endpoint
 app.get('/api/stats', (req, res) => {
@@ -46,9 +170,10 @@ app.get('/api/stats', (req, res) => {
 });
 
 // Encode message endpoint
-app.post('/api/encode', async (req, res) => {
+app.post('/api/encode', authMiddleware, async (req, res) => {
     try {
         const { message, recipient } = req.body;
+        const userId = req.user!.userId;
 
         if (!message) {
             return res.status(400).json({ error: 'Message is required' });
@@ -136,12 +261,21 @@ app.post('/api/encode', async (req, res) => {
         seedFile.meta.author = recipient || 'channel0';
         seedFile.meta.title = `Message to ${recipient || 'Unknown'}`;
 
+        // Save to database
+        const savedMessage = createMessage({
+            user_id: userId,
+            type: 'sent',
+            recipient: recipient || 'Unknown',
+            seed_file: seedFile,
+            original_message: message
+        });
+
         // Clean up temp files
         fs.unlinkSync(inputPath);
         fs.unlinkSync(outputPath);
 
         const autoIndexed = result.missingWords.length > 0;
-        res.json({ seedFile, autoIndexed });
+        res.json({ seedFile, autoIndexed, messageId: savedMessage.id });
     } catch (error) {
         console.error('Encode error:', error);
         const errorMessage = error instanceof Error ? error.message : 'Encoding failed';

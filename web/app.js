@@ -1,21 +1,65 @@
 // API Configuration
 const API_BASE = 'http://localhost:3001/api';
 
+// Auth State
+let currentUser = null;
+let authToken = null;
+
 // State
 let messages = {
     inbox: [],
     sent: []
 };
 
+// Check authentication on load
+function checkAuth() {
+    authToken = localStorage.getItem('token');
+    const userStr = localStorage.getItem('user');
+
+    if (!authToken || !userStr) {
+        // Redirect to login
+        window.location.href = '/login.html';
+        return false;
+    }
+
+    currentUser = JSON.parse(userStr);
+    return true;
+}
+
 // Initialize app
 document.addEventListener('DOMContentLoaded', () => {
+    if (!checkAuth()) return;
+
     initTabs();
     initCompose();
     initInbox();
     initModal();
+    initHeader();
     loadStats();
     loadMessages();
 });
+
+// Initialize header with user info and logout
+function initHeader() {
+    const headerStats = document.querySelector('.header-stats');
+
+    // Add user info before stats
+    const userInfo = document.createElement('div');
+    userInfo.className = 'user-info';
+    userInfo.innerHTML = `
+        <span class="user-name">👤 ${currentUser.username}</span>
+        <button class="btn btn-logout" id="logoutBtn">Logout</button>
+    `;
+
+    headerStats.parentElement.insertBefore(userInfo, headerStats);
+
+    // Logout handler
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+        window.location.href = '/login.html';
+    });
+}
 
 // Tab Navigation
 function initTabs() {
@@ -72,7 +116,10 @@ function initCompose() {
         try {
             const response = await fetch(`${API_BASE}/encode`, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${authToken}`
+                },
                 body: JSON.stringify({ message, recipient })
             });
 
@@ -103,6 +150,9 @@ function initCompose() {
 
 
             clearTimeout(indexingTimeout);
+
+            // Refresh stats to show updated counts
+            await loadStats();
 
             // Check if auto-indexing occurred
             if (data.autoIndexed) {
@@ -149,7 +199,10 @@ function initInbox() {
             // Decode the message
             const response = await fetch(`${API_BASE}/decode`, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${authToken}`
+                },
                 body: JSON.stringify({ seedFile })
             });
 
@@ -313,10 +366,10 @@ function renderSentMessages() {
 async function loadStats() {
     try {
         const response = await fetch(`${API_BASE}/stats`);
-        const data = await response.json();
+        const stats = await response.json();
 
-        document.getElementById('indexedPages').textContent = data.pages.toLocaleString();
-        document.getElementById('totalTokens').textContent = data.tokens.toLocaleString();
+        document.getElementById('indexedPages').textContent = stats.pages.toLocaleString();
+        document.getElementById('totalTokens').textContent = stats.tokens.toLocaleString();
     } catch (error) {
         console.error('Failed to load stats:', error);
     }
