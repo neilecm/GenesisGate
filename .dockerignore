@@ -1,0 +1,13 @@
+# Docker ignore file
+node_modules
+dist
+.git
+.gitignore
+*.log
+*.md
+!README.md
+.env
+.DS_Store
+*.tar.gz
+deploy*.sh
+nginx.conf
